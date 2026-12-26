@@ -1,0 +1,4 @@
+# Kestrel site: local-only MariaDB with a small buffer pool (shares the box with n8n)
+[mysqld]
+bind-address            = 127.0.0.1
+innodb_buffer_pool_size = 256M

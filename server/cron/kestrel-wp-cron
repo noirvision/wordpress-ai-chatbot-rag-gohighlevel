@@ -1,0 +1,4 @@
+# /etc/cron.d/kestrel-wp-cron
+# System cron instead of wp-cron (DISABLE_WP_CRON is true in wp-config.php).
+WP_CLI_CACHE_DIR=/tmp/wp-cli-kestrel
+*/5 * * * * kestrel /usr/local/bin/wp --path=/var/www/kestrel/public cron event run --due-now --quiet

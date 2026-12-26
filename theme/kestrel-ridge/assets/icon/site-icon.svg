@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+	<style>@font-face { font-family: Geom; src: url(../fonts/geom-latin-wght.woff2); font-weight: 300 900; }</style>
+	<rect width="512" height="512" fill="#83CED0"/>
+	<text x="105" y="409" font-family="Geom" font-weight="500" font-size="436" fill="#221B14">K</text>
+</svg>

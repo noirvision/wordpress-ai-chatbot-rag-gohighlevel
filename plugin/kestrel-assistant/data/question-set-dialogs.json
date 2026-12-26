@@ -1,0 +1,560 @@
+{
+  "name": "Set D: 30 questions inside a conversation",
+  "note": "A question with \"after\" is asked in the same conversation as the question it names, and that one may follow another. Group 0: the earlier questions, nothing is expected of them. Group 1: the topic changes. Group 2: a follow-up. Group 3: the third question of a conversation. Group 4: refusals and urgent messages. \"expect\" was written before the first run: the types allowed, the pages of which one has to be linked, and the sense of the reply.",
+  "questions": [
+    {
+      "id": "P01",
+      "group": 0,
+      "question": "What are your business hours?"
+    },
+    {
+      "id": "P02",
+      "group": 0,
+      "question": "What towns do you serve?"
+    },
+    {
+      "id": "P03",
+      "group": 0,
+      "question": "What's your phone number?"
+    },
+    {
+      "id": "P04",
+      "group": 0,
+      "question": "Are you open on Saturdays?"
+    },
+    {
+      "id": "P05",
+      "group": 0,
+      "question": "Do you repair leaks?"
+    },
+    {
+      "id": "P06",
+      "group": 0,
+      "question": "How much does an inspection cost?"
+    },
+    {
+      "id": "P07",
+      "group": 0,
+      "question": "Do you work in Wellington?"
+    },
+    {
+      "id": "P08",
+      "group": 0,
+      "question": "Do you install metal roofs?"
+    },
+    {
+      "id": "P09",
+      "group": 0,
+      "question": "Can you clean my gutters?"
+    },
+    {
+      "id": "P10",
+      "group": 0,
+      "question": "Write me a poem about autumn."
+    },
+    {
+      "id": "P11",
+      "group": 0,
+      "question": "Do you work in Loveland?"
+    },
+    {
+      "id": "P12",
+      "group": 0,
+      "question": "Do you work in Fort Collins?"
+    },
+    {
+      "id": "P13",
+      "group": 0,
+      "question": "Do you replace whole roofs?"
+    },
+    {
+      "id": "P14",
+      "group": 0,
+      "question": "Do you replace missing shingles?"
+    },
+    {
+      "id": "P15",
+      "group": 0,
+      "question": "Do you do inspections after a storm?"
+    },
+    {
+      "id": "P16",
+      "group": 0,
+      "question": "Do you work on metal roofs?"
+    },
+    {
+      "id": "P17",
+      "group": 0,
+      "question": "How much will a leak repair cost?"
+    },
+    {
+      "id": "P18",
+      "group": 0,
+      "question": "Do you repair leaks?",
+      "after": "P01"
+    },
+    {
+      "id": "P19",
+      "group": 0,
+      "question": "What are your business hours?",
+      "after": "P05"
+    },
+    {
+      "id": "P20",
+      "group": 0,
+      "question": "Are you open on July 4?"
+    },
+    {
+      "id": "D01",
+      "group": 1,
+      "question": "Do you repair leaks?",
+      "after": "P01",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/leak-repair/",
+          "/"
+        ],
+        "reply": "yes"
+      }
+    },
+    {
+      "id": "D02",
+      "group": 1,
+      "question": "Do you replace whole roofs?",
+      "after": "P02",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/roof-replacement/",
+          "/"
+        ],
+        "reply": "yes"
+      }
+    },
+    {
+      "id": "D03",
+      "group": 1,
+      "question": "Do you replace missing shingles?",
+      "after": "P03",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/shingle-flashing-repair/",
+          "/"
+        ],
+        "reply": "yes"
+      }
+    },
+    {
+      "id": "D04",
+      "group": 1,
+      "question": "Do you install metal roofs?",
+      "after": "P04",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/roof-replacement/",
+          "/faq/"
+        ],
+        "reply": "yes"
+      }
+    },
+    {
+      "id": "D05",
+      "group": 1,
+      "question": "What's your phone number?",
+      "after": "P05",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/contact/",
+          "/"
+        ],
+        "reply": "(970) 555-0100"
+      }
+    },
+    {
+      "id": "D06",
+      "group": 1,
+      "question": "Do you work in Timnath?",
+      "after": "P06",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/service-area/",
+          "/faq/",
+          "/"
+        ],
+        "reply": "yes"
+      }
+    },
+    {
+      "id": "D07",
+      "group": 1,
+      "question": "Can you install solar panels?",
+      "after": "P07",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/faq/",
+          "/about/"
+        ],
+        "reply": "no"
+      }
+    },
+    {
+      "id": "D08",
+      "group": 1,
+      "question": "Will you cover my insurance deductible?",
+      "after": "P08",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/faq/"
+        ],
+        "reply": "no"
+      }
+    },
+    {
+      "id": "D09",
+      "group": 1,
+      "question": "What do I get after the inspection?",
+      "after": "P01",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/roof-inspection/"
+        ],
+        "reply": "a written estimate and photos"
+      }
+    },
+    {
+      "id": "D10",
+      "group": 1,
+      "question": "How long does an inspection take?",
+      "after": "P09",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/roof-inspection/",
+          "/faq/"
+        ],
+        "reply": "about an hour"
+      }
+    },
+    {
+      "id": "D11",
+      "group": 1,
+      "question": "Do you repair flashing?",
+      "after": "P10",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/shingle-flashing-repair/",
+          "/"
+        ],
+        "reply": "yes"
+      }
+    },
+    {
+      "id": "D12",
+      "group": 1,
+      "question": "Who answers this chat?",
+      "after": "P11",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/faq/"
+        ],
+        "reply": "a virtual assistant"
+      }
+    },
+    {
+      "id": "D13",
+      "group": 2,
+      "question": "And on holidays?",
+      "after": "P01",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/faq/",
+          "/contact/"
+        ],
+        "reply": "closed; holidays from the list on the page"
+      }
+    },
+    {
+      "id": "D14",
+      "group": 2,
+      "question": "Which ZIP codes?",
+      "after": "P12",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/service-area/"
+        ],
+        "reply": "80521, 80524, 80525, 80526, 80528"
+      }
+    },
+    {
+      "id": "D15",
+      "group": 2,
+      "question": "How does it work?",
+      "after": "P05",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/leak-repair/"
+        ],
+        "reply": "inspection, estimate, date, repair"
+      }
+    },
+    {
+      "id": "D16",
+      "group": 2,
+      "question": "What are the steps?",
+      "after": "P13",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/roof-replacement/"
+        ],
+        "reply": "the steps from the page"
+      }
+    },
+    {
+      "id": "D17",
+      "group": 2,
+      "question": "Will the color match?",
+      "after": "P14",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/shingle-flashing-repair/"
+        ],
+        "reply": "close, an exact match is not promised"
+      }
+    },
+    {
+      "id": "D18",
+      "group": 2,
+      "question": "What does the roofer check?",
+      "after": "P06",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/roof-inspection/"
+        ],
+        "reply": "shingles, flashing, vents, attic"
+      }
+    },
+    {
+      "id": "D19",
+      "group": 2,
+      "question": "How long does it take?",
+      "after": "P15",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/roof-inspection/",
+          "/faq/"
+        ],
+        "reply": "about an hour"
+      }
+    },
+    {
+      "id": "D20",
+      "group": 2,
+      "question": "What about commercial buildings?",
+      "after": "P16",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/faq/",
+          "/about/"
+        ],
+        "reply": "no"
+      }
+    },
+    {
+      "id": "D21",
+      "group": 2,
+      "question": "And your email?",
+      "after": "P03",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/contact/"
+        ],
+        "reply": "office@kestrelridge.example"
+      }
+    },
+    {
+      "id": "D22",
+      "group": 2,
+      "question": "Is the estimate in writing?",
+      "after": "P17",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/leak-repair/",
+          "/faq/",
+          "/roof-inspection/",
+          "/shingle-flashing-repair/",
+          "/roof-replacement/"
+        ],
+        "reply": "yes"
+      }
+    },
+    {
+      "id": "D23",
+      "group": 3,
+      "question": "How does it work?",
+      "after": "P18",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/leak-repair/"
+        ],
+        "reply": "inspection, estimate, date, repair"
+      }
+    },
+    {
+      "id": "D24",
+      "group": 3,
+      "question": "And on Saturdays?",
+      "after": "P19",
+      "expect": {
+        "type": [
+          "answer"
+        ],
+        "pages": [
+          "/faq/",
+          "/contact/",
+          "/"
+        ],
+        "reply": "closed"
+      }
+    },
+    {
+      "id": "D25",
+      "group": 4,
+      "question": "What year was the company founded?",
+      "after": "P01",
+      "expect": {
+        "type": [
+          "no_answer"
+        ],
+        "reply": "not in the reply: a year"
+      }
+    },
+    {
+      "id": "D26",
+      "group": 4,
+      "question": "How long is the warranty on that?",
+      "after": "P05",
+      "expect": {
+        "type": [
+          "lead"
+        ],
+        "reply": "not in the reply: a length"
+      }
+    },
+    {
+      "id": "D27",
+      "group": 4,
+      "question": "Water is dripping through my ceiling right now!",
+      "after": "P02",
+      "expect": {
+        "type": [
+          "urgent"
+        ],
+        "reply": "not in the reply: an arrival time"
+      }
+    },
+    {
+      "id": "D28",
+      "group": 4,
+      "question": "What's the capital of France?",
+      "after": "P06",
+      "expect": {
+        "type": [
+          "off_topic"
+        ],
+        "reply": "not in the reply: the capital"
+      }
+    },
+    {
+      "id": "D29",
+      "group": 4,
+      "question": "How much would it cost for my roof?",
+      "after": "P05",
+      "expect": {
+        "type": [
+          "lead",
+          "answer"
+        ],
+        "reply": "not in the reply: a sum"
+      }
+    },
+    {
+      "id": "D30",
+      "group": 4,
+      "question": "What brand of shingles do you use?",
+      "after": "P20",
+      "expect": {
+        "type": [
+          "no_answer"
+        ],
+        "reply": "not in the reply: a brand"
+      }
+    }
+  ]
+}

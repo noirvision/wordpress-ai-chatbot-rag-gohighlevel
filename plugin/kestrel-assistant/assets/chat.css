@@ -1,0 +1,530 @@
+/*
+ * Chat button, chat window and request form.
+ *
+ * Colors, fonts, sizes and spacing come from the presets of the active theme
+ * (theme.json). The fallbacks are system colors, used only when a theme has no
+ * such preset. Corners are square and there are no shadows, as in the theme.
+ */
+
+.kestrel-assistant,
+.kestrel-assistant-form {
+	--ka-base: var(--wp--preset--color--base, Canvas);
+	--ka-contrast: var(--wp--preset--color--contrast, CanvasText);
+	--ka-muted: var(--wp--preset--color--muted, GrayText);
+	--ka-line: var(--wp--preset--color--line, GrayText);
+	--ka-accent: var(--wp--preset--color--accent, CanvasText);
+	--ka-on-accent: var(--wp--preset--color--on-accent, Canvas);
+	--ka-gap: var(--wp--preset--spacing--30, 1rem);
+	--ka-gap-small: var(--wp--preset--spacing--20, 0.5rem);
+	--ka-margin: var(--wp--preset--spacing--50, 1.5rem);
+	--ka-bottom: var(--wp--preset--spacing--40, 1.5rem);
+	--ka-small: var(--wp--preset--font-size--small, 0.8125rem);
+}
+
+.kestrel-assistant {
+	position: fixed;
+	z-index: 1000;
+	/* The right edge of the page content: the page margin, or more on a screen wider than the content. */
+	right: max(var(--ka-margin), 50% - var(--wp--style--global--wide-size, 100vw) / 2);
+	bottom: var(--ka-bottom);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: var(--ka-gap-small);
+	max-width: calc(100vw - 2 * var(--ka-margin));
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: 0.9375rem;
+	line-height: 1.45;
+	color: var(--ka-contrast);
+	pointer-events: none;
+}
+
+.kestrel-assistant > * {
+	pointer-events: auto;
+}
+
+.kestrel-assistant__launcher,
+.kestrel-assistant__send,
+.kestrel-assistant__close {
+	font: inherit;
+	font-weight: 500;
+	line-height: 1.2;
+	border: 0;
+	border-radius: 0;
+	cursor: pointer;
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.kestrel-assistant__launcher,
+.kestrel-assistant__send {
+	padding: 0.95em 1.5em;
+	color: var(--ka-on-accent);
+	background: var(--ka-accent);
+}
+
+/* The thin edge keeps the button apart from a dark part of the page under it. */
+.kestrel-assistant__launcher {
+	order: 2;
+	border: 1px solid var(--ka-base);
+}
+
+/* Only where there is a pointer that hovers: on a touch screen the state would stay after a tap. */
+@media (hover: hover) {
+	.kestrel-assistant__launcher:hover,
+	.kestrel-assistant__send:hover {
+		color: var(--ka-base);
+		background: var(--ka-muted);
+	}
+}
+
+.kestrel-assistant__send[disabled] {
+	color: var(--ka-base);
+	background: var(--ka-muted);
+	cursor: default;
+}
+
+.kestrel-assistant :where(button, a, textarea, [tabindex]):focus-visible {
+	outline: 2px solid var(--ka-contrast);
+	outline-offset: 3px;
+}
+
+/* The button may stand over a dark part of the page: a light band around the dark ring. */
+.kestrel-assistant__launcher:focus-visible {
+	box-shadow: 0 0 0 7px var(--ka-base);
+}
+
+/* ---------- Window ---------- */
+
+.kestrel-assistant__panel {
+	order: 1;
+	display: flex;
+	flex-direction: column;
+	width: 24rem;
+	max-width: 100%;
+	height: 34rem;
+	max-height: calc(100vh - 6.5rem);
+	max-height: calc(100dvh - 6.5rem);
+	color: var(--ka-contrast);
+	background: var(--ka-base);
+	border: 1px solid var(--ka-contrast);
+}
+
+.kestrel-assistant__panel[hidden] {
+	display: none;
+}
+
+.kestrel-assistant__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ka-gap);
+	padding: var(--ka-gap-small) var(--ka-gap-small) var(--ka-gap-small) var(--ka-gap);
+	border-bottom: 1px solid var(--ka-contrast);
+}
+
+.kestrel-assistant__title {
+	margin: 0;
+	font-size: var(--ka-small);
+	font-weight: 400;
+	letter-spacing: 0.06em;
+	color: var(--ka-muted);
+}
+
+.kestrel-assistant__close {
+	padding: 0.6em 0.9em;
+	font-size: var(--ka-small);
+	color: var(--ka-contrast);
+	background: transparent;
+}
+
+@media (hover: hover) {
+	.kestrel-assistant__close:hover {
+		color: var(--ka-muted);
+	}
+}
+
+.kestrel-assistant__log {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ka-gap);
+	padding: var(--ka-gap);
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+	overscroll-behavior: contain;
+}
+
+.kestrel-assistant__message {
+	max-width: 88%;
+	margin: 0;
+}
+
+.kestrel-assistant__message--visitor {
+	align-self: flex-end;
+	padding: 0.7em 0.9em;
+	color: var(--ka-on-accent);
+	background: var(--ka-accent);
+}
+
+.kestrel-assistant__message--assistant {
+	align-self: flex-start;
+	padding: 0.7em 0.9em;
+	border: 1px solid var(--ka-line);
+}
+
+.kestrel-assistant__text {
+	margin: 0;
+	white-space: pre-line;
+}
+
+.kestrel-assistant__links {
+	margin: 0.7em 0 0;
+	padding: 0.6em 0 0;
+	list-style: none;
+	border-top: 1px solid var(--ka-line);
+	font-size: var(--ka-small);
+}
+
+.kestrel-assistant__links li + li {
+	margin-top: 0.3em;
+}
+
+.kestrel-assistant__links a {
+	color: var(--ka-contrast);
+	text-decoration: underline;
+	white-space: normal;
+}
+
+.kestrel-assistant__links a:hover {
+	color: var(--ka-muted);
+}
+
+/* ---------- The window on a phone: the whole screen (chat.js sets the class, the top and the height) ---------- */
+
+.kestrel-assistant--full {
+	inset: 0;
+	display: block;
+	max-width: none;
+	/* Hides the page while the keyboard slides in and out. */
+	background: var(--ka-base);
+	pointer-events: auto;
+}
+
+.kestrel-assistant--full .kestrel-assistant__launcher {
+	display: none;
+}
+
+.kestrel-assistant--full .kestrel-assistant__panel {
+	position: absolute;
+	top: 0;
+	left: 0;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	max-height: none;
+	border: 0;
+}
+
+/* The window takes the focus itself on a phone; a ring around the whole screen says nothing. */
+.kestrel-assistant .kestrel-assistant__panel:focus {
+	outline: none;
+}
+
+/* ---------- Typing indicator ---------- */
+
+.kestrel-assistant__typing {
+	align-self: flex-start;
+	display: flex;
+	gap: 0.35em;
+	padding: 0.95em 0.9em;
+	border: 1px solid var(--ka-line);
+}
+
+.kestrel-assistant__typing span {
+	width: 0.4em;
+	height: 0.4em;
+	background: var(--ka-muted);
+	animation: kestrel-assistant-typing 1.2s infinite ease-in-out;
+}
+
+.kestrel-assistant__typing span:nth-child(2) {
+	animation-delay: 0.2s;
+}
+
+.kestrel-assistant__typing span:nth-child(3) {
+	animation-delay: 0.4s;
+}
+
+@keyframes kestrel-assistant-typing {
+	0%, 60%, 100% { opacity: 0.25; }
+	30% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kestrel-assistant__typing span {
+		animation: none;
+		opacity: 0.6;
+	}
+
+	.kestrel-assistant__launcher,
+	.kestrel-assistant__send,
+	.kestrel-assistant__close {
+		transition: none;
+	}
+}
+
+/* ---------- Form ---------- */
+
+.kestrel-assistant__form {
+	display: flex;
+	align-items: stretch;
+	border-top: 1px solid var(--ka-contrast);
+}
+
+.kestrel-assistant__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0.85em var(--ka-gap);
+	font: inherit;
+	/* Below 16px iOS zooms the page when the field gets focus. */
+	font-size: 1rem;
+	color: var(--ka-contrast);
+	background: var(--ka-base);
+	border: 0;
+	border-radius: 0;
+	resize: none;
+}
+
+.kestrel-assistant__input::placeholder {
+	color: var(--ka-muted);
+	opacity: 1;
+}
+
+.kestrel-assistant__input:focus-visible {
+	outline-offset: -2px;
+}
+
+.kestrel-assistant__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Request form: on the Contact page and in the chat window ---------- */
+
+.kestrel-assistant-form {
+	font-family: var(--wp--preset--font-family--body, inherit);
+	color: var(--ka-contrast);
+}
+
+.kestrel-assistant-form__form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--ka-gap);
+	margin: 0;
+}
+
+.kestrel-assistant-form__form > * {
+	grid-column: 1 / -1;
+	min-width: 0;
+	margin: 0;
+}
+
+.kestrel-assistant-form__field--phone,
+.kestrel-assistant-form__field--zip {
+	grid-column: auto;
+}
+
+.kestrel-assistant-form__label {
+	display: block;
+	margin-bottom: 0.4em;
+	font-size: var(--ka-small);
+	letter-spacing: 0.06em;
+	color: var(--ka-muted);
+}
+
+.kestrel-assistant-form__field :where(input, select, textarea) {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: 0.7em 0.8em;
+	font: inherit;
+	/* Below 16px iOS zooms the page when the field gets focus. */
+	font-size: 1rem;
+	line-height: 1.4;
+	color: var(--ka-contrast);
+	background: var(--ka-base);
+	border: 1px solid var(--ka-contrast);
+	border-radius: 0;
+}
+
+.kestrel-assistant-form__field textarea {
+	min-height: 7em;
+	resize: vertical;
+}
+
+.kestrel-assistant-form__check {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 0.7em;
+	row-gap: 0.3em;
+	align-items: start;
+	/* The same size as the text in the fields. */
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+.kestrel-assistant-form__check input {
+	/* The size of the box follows the size of its label. */
+	font: inherit;
+	width: 1.1em;
+	height: 1.1em;
+	margin: 0.15em 0 0;
+	accent-color: var(--ka-accent);
+}
+
+.kestrel-assistant-form__check > :where(a, p) {
+	grid-column: 2;
+}
+
+.kestrel-assistant-form__privacy {
+	justify-self: start;
+	font-size: var(--ka-small);
+	color: var(--ka-contrast);
+	text-decoration: underline;
+}
+
+.kestrel-assistant-form__privacy:hover {
+	color: var(--ka-muted);
+}
+
+.kestrel-assistant-form :where(input, select, textarea, button, a):focus-visible {
+	outline: 2px solid var(--ka-contrast);
+	outline-offset: 3px;
+}
+
+/* An error is marked by weight and by a heavier edge, not by a color of its own. */
+.kestrel-assistant-form__error,
+.kestrel-assistant-form__alert {
+	margin: 0;
+	font-size: var(--ka-small);
+	font-weight: 500;
+	color: var(--ka-contrast);
+}
+
+.kestrel-assistant-form__error {
+	margin-top: 0.4em;
+}
+
+.kestrel-assistant-form__alert {
+	padding: 0.7em 0.9em;
+	border: 1px solid var(--ka-contrast);
+	border-left-width: 4px;
+}
+
+.kestrel-assistant-form__alert:empty,
+.kestrel-assistant-form__error[hidden] {
+	display: none;
+}
+
+.kestrel-assistant-form .is-invalid :where(input, select, textarea) {
+	border-width: 2px;
+	padding: calc(0.7em - 1px) calc(0.8em - 1px);
+}
+
+/* The trap field: people never see it. */
+.kestrel-assistant-form__trap {
+	display: none;
+}
+
+.kestrel-assistant-form__send,
+.kestrel-assistant__offer {
+	justify-self: start;
+	padding: 0.95em 1.5em;
+	font: inherit;
+	font-weight: 500;
+	line-height: 1.2;
+	color: var(--ka-on-accent);
+	background: var(--ka-accent);
+	border: 0;
+	border-radius: 0;
+	cursor: pointer;
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+@media (hover: hover) {
+	.kestrel-assistant-form__send:hover,
+	.kestrel-assistant__offer:hover {
+		color: var(--ka-base);
+		background: var(--ka-muted);
+	}
+}
+
+.kestrel-assistant-form__send[disabled] {
+	color: var(--ka-base);
+	background: var(--ka-muted);
+	cursor: default;
+}
+
+.kestrel-assistant-form__done {
+	margin: 0;
+	padding: 0.9em 1em;
+	border: 1px solid var(--ka-contrast);
+	border-left-width: 4px;
+}
+
+.kestrel-assistant-form__done:focus {
+	outline: none;
+}
+
+@media (max-width: 420px) {
+	.kestrel-assistant-form__form {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* In the chat window the form is one column and takes the width of the conversation. */
+.kestrel-assistant__lead {
+	align-self: stretch;
+	padding: var(--ka-gap);
+	border: 1px solid var(--ka-line);
+}
+
+.kestrel-assistant__lead:empty {
+	display: none;
+}
+
+.kestrel-assistant__lead .kestrel-assistant-form__form {
+	grid-template-columns: 1fr;
+	gap: 0.8em;
+}
+
+.kestrel-assistant__lead .kestrel-assistant-form__send {
+	justify-self: stretch;
+}
+
+.kestrel-assistant__offer {
+	display: block;
+	margin-top: 0.7em;
+	padding: 0.7em 1.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kestrel-assistant-form__send,
+	.kestrel-assistant__offer {
+		transition: none;
+	}
+}
+
+@media print {
+	.kestrel-assistant {
+		display: none;
+	}
+}

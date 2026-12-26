@@ -1,0 +1,730 @@
+/*
+Theme Name: Kestrel Ridge
+Description: Block theme for the Kestrel Ridge Roofing website. Core blocks only; colors, fonts, sizes and spacing live in theme.json.
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 8.1
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: kestrel-ridge
+*/
+
+/*
+ * Only what theme.json cannot express: breakpoints, image cropping, focus rings,
+ * hover transitions. Every value comes from a theme.json preset.
+ */
+
+/*
+ * ---------- Fallback fonts ----------
+ *
+ * What the reader sees until Geom arrives: a font of the device, stretched to the
+ * widths of Geom, so that the lines break in the same places and nothing on the page
+ * moves when Geom takes over. size-adjust is the width of the site's own texts in Geom
+ * divided by their width in that font, per weight; the other three keep the baseline.
+ * Arial: Windows, macOS, iOS (Liberation Sans has the same widths). Roboto: Android.
+ * DejaVu Sans: Linux without either. Nothing is downloaded.
+ */
+
+@font-face {
+	font-family: "Geom Arial";
+	font-weight: 1 399;
+	src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+	size-adjust: 98.8%;
+	ascent-override: 102.2%;
+	descent-override: 24.3%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Geom Arial";
+	font-weight: 400 499;
+	src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+	size-adjust: 102.4%;
+	ascent-override: 98.6%;
+	descent-override: 23.4%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Geom Arial";
+	font-weight: 500 1000;
+	src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+	size-adjust: 104.9%;
+	ascent-override: 96.2%;
+	descent-override: 22.9%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Geom Roboto";
+	font-weight: 1 399;
+	src: local("Roboto"), local("Roboto-Regular");
+	size-adjust: 98.1%;
+	ascent-override: 103.0%;
+	descent-override: 24.5%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Geom Roboto";
+	font-weight: 400 499;
+	src: local("Roboto"), local("Roboto-Regular");
+	size-adjust: 101.6%;
+	ascent-override: 99.4%;
+	descent-override: 23.6%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Geom Roboto";
+	font-weight: 500 1000;
+	src: local("Roboto"), local("Roboto-Regular");
+	size-adjust: 104.1%;
+	ascent-override: 97.0%;
+	descent-override: 23.0%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Geom DejaVu";
+	font-weight: 1 399;
+	src: local("DejaVu Sans");
+	size-adjust: 87.9%;
+	ascent-override: 115.0%;
+	descent-override: 27.3%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Geom DejaVu";
+	font-weight: 400 499;
+	src: local("DejaVu Sans");
+	size-adjust: 90.1%;
+	ascent-override: 112.1%;
+	descent-override: 26.6%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Geom DejaVu";
+	font-weight: 500 1000;
+	src: local("DejaVu Sans");
+	size-adjust: 92.4%;
+	ascent-override: 109.4%;
+	descent-override: 26.0%;
+	line-gap-override: 0%;
+}
+
+/* ---------- Base ---------- */
+
+body {
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+.wp-site-blocks > main,
+.wp-site-blocks > footer {
+	margin-block-start: 0;
+}
+
+a,
+.wp-element-button,
+.wp-block-navigation-item__content {
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+:where(a, button, .wp-element-button, .wp-block-navigation-item__content):focus-visible {
+	outline: 2px solid var(--wp--preset--color--contrast);
+	outline-offset: 3px;
+}
+
+h1,
+h2 {
+	text-wrap: balance;
+}
+
+/* Bold in the text is the medium weight: the theme sets nothing heavier. */
+strong,
+b {
+	font-weight: 500;
+}
+
+/* Keeps a phone number on one line. */
+.kr-nowrap {
+	white-space: nowrap;
+}
+
+/*
+ * A link of two or three words in the text is never split between two lines
+ * from the tablet width up. On a phone the lines are too short for that. A link
+ * of four words or more carries the "kr-wrap" class and breaks like plain text.
+ */
+@media (min-width: 600px) {
+	main :where(p, li) a:not(.kr-wrap) {
+		white-space: nowrap;
+	}
+}
+
+/* Small labels: section numbers and photo captions. */
+.kr-numbered::before,
+.wp-element-caption {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--muted);
+	letter-spacing: 0.06em;
+	font-variant-numeric: tabular-nums;
+}
+
+.wp-block-image .wp-element-caption {
+	margin-block: var(--wp--preset--spacing--20) 0;
+	text-align: left;
+}
+
+/*
+ * Section numbers (01, 02, ...) are decoration: the stylesheet counts the
+ * sections, so the numbers never become part of the page text. The editor sets
+ * its own counter on the canvas body and that rule wins there, so the count
+ * also starts at the editor's root container (a class the site does not have).
+ */
+body,
+.is-root-container {
+	counter-reset: kr-section;
+}
+
+.kr-numbered {
+	border-top: 1px solid var(--wp--preset--color--contrast);
+	padding-top: var(--wp--preset--spacing--30);
+}
+
+.kr-numbered::before {
+	counter-increment: kr-section;
+	content: counter(kr-section, decimal-leading-zero);
+	display: block;
+	margin-block-end: var(--wp--preset--spacing--40);
+}
+
+/*
+ * The footer stands at the bottom of the window on a page shorter than the window,
+ * so no strip of the page background shows under it.
+ */
+.wp-site-blocks {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+.wp-site-blocks > main {
+	flex: 1 0 auto;
+}
+
+/* ---------- Header ---------- */
+
+.kr-header {
+	padding-block: var(--wp--preset--spacing--40);
+}
+
+.kr-header__row {
+	align-items: center;
+	gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+}
+
+.kr-header__name {
+	margin-inline-end: auto;
+	white-space: nowrap;
+}
+
+.kr-header__cta {
+	align-items: center;
+	gap: var(--wp--preset--spacing--40);
+}
+
+.kr-header__phone {
+	margin: 0;
+	font-size: 0.9375rem;
+	white-space: nowrap;
+}
+
+.kr-header__phone a {
+	text-decoration: none;
+}
+
+.kr-header .wp-block-button__link {
+	padding: 0.8em 1.15em;
+	white-space: nowrap;
+}
+
+/*
+ * The Services dropdown. The list has the page's own background, so it gets a
+ * full-strength outline and hairlines between the items: the open list reads as
+ * a sheet lying on the page.
+ */
+@media (min-width: 600px) {
+	.kr-header .kr-header__nav.wp-block-navigation .wp-block-navigation__container .has-child .wp-block-navigation__submenu-container {
+		top: calc(100% + 0.75rem);
+		right: auto;
+		left: -1rem;
+		width: max-content;
+		min-width: 14rem;
+		border: 1px solid var(--wp--preset--color--contrast);
+		background-color: var(--wp--preset--color--base);
+		color: var(--wp--preset--color--contrast);
+	}
+
+	.kr-header .kr-header__nav .wp-block-navigation__submenu-container .wp-block-navigation-item + .wp-block-navigation-item {
+		border-top: 1px solid var(--wp--preset--color--line);
+	}
+
+	.kr-header .kr-header__nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		padding: 0.8em 1rem;
+		white-space: nowrap;
+	}
+
+	.kr-header .kr-header__nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible {
+		outline-offset: -4px;
+	}
+}
+
+/*
+ * The phone menu: a full-screen sheet. The items stand at the left edge like
+ * the rest of the page, the four services sit under "Services" behind a rule.
+ */
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50) var(--wp--preset--spacing--50);
+}
+
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding-top: var(--wp--preset--spacing--60);
+}
+
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container,
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-justify: flex-start;
+	align-items: flex-start;
+	justify-content: flex-start;
+}
+
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	width: 100%;
+	gap: 0;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item {
+	width: 100%;
+	border-top: 1px solid var(--wp--preset--color--line);
+	padding-block: var(--wp--preset--spacing--30);
+}
+
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item:first-child {
+	border-top-color: var(--wp--preset--color--contrast);
+}
+
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	width: 100%;
+	gap: 0;
+	padding: var(--wp--preset--spacing--20) 0 0;
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.3;
+	letter-spacing: 0;
+}
+
+.kr-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.35em 0;
+}
+
+/* Between the phone and desktop widths the menu drops to its own row. */
+@media (max-width: 1139px) {
+	.kr-header__nav {
+		order: 3;
+		flex-basis: 100%;
+		justify-content: flex-start;
+	}
+}
+
+/* Phone: name and menu button on the first row, phone number and button on the second. */
+@media (max-width: 599px) {
+	.kr-header {
+		padding-block: var(--wp--preset--spacing--30);
+	}
+
+	.kr-header__nav {
+		order: 0;
+		flex-basis: auto;
+	}
+
+	.kr-header__cta {
+		order: 3;
+		flex-basis: 100%;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--wp--preset--spacing--20);
+	}
+
+	.kr-header__phone {
+		font-size: 0.875rem;
+	}
+
+	.kr-header .wp-block-button__link {
+		padding: 0.75em 0.7em;
+		font-size: var(--wp--preset--font-size--small);
+	}
+}
+
+/* ---------- Home: first screen ---------- */
+
+.kr-hero {
+	padding-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--70);
+}
+
+.kr-hero__title {
+	margin-block: 0;
+}
+
+.kr-hero__lower {
+	margin-block-start: var(--wp--preset--spacing--50);
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+}
+
+.kr-hero__intro {
+	max-width: 30rem;
+}
+
+/* Every photo on the site: 2:1, on a phone 4:3 from the middle of the picture. */
+:where(.kr-hero, .kr-section) .wp-block-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 2 / 1;
+	object-fit: cover;
+}
+
+@media (max-width: 781px) {
+	:where(.kr-hero, .kr-section) .wp-block-image img {
+		aspect-ratio: 4 / 3;
+	}
+
+	/* The subject of this photo is in its right part. */
+	.kr-photo--right.wp-block-image img {
+		object-position: right center;
+	}
+}
+
+/*
+ * The introduction of an inner page. The left column keeps the rule and the
+ * number, the introduction and the button take the wide column, on the same
+ * line as the text of the sections below.
+ */
+.kr-hero--page .kr-hero__lead {
+	border-top: 1px solid var(--wp--preset--color--line);
+	padding-top: var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+.kr-hero--page .kr-hero__lead > * {
+	max-width: 38rem;
+}
+
+/* The photo under the introduction takes the whole column. */
+.kr-hero--page .kr-hero__lead > .wp-block-image {
+	max-width: none;
+	margin-block: var(--wp--preset--spacing--50) 0;
+}
+
+.kr-hero--page .kr-hero__lead > :first-child {
+	margin-block-start: 0;
+}
+
+.kr-hero--page .kr-hero__rail::before {
+	margin-block-end: 0;
+}
+
+@media (max-width: 781px) {
+	.kr-hero--page .kr-hero__lead {
+		border-top: 0;
+		padding-top: 0;
+	}
+}
+
+/* ---------- Sections ---------- */
+
+.kr-section {
+	margin-block-start: 0;
+	padding-block: 0 var(--wp--preset--spacing--70);
+}
+
+.kr-section__grid {
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+}
+
+.kr-section__head h2 {
+	margin-block: 0;
+	max-width: 14em;
+}
+
+.kr-section__body {
+	border-top: 1px solid var(--wp--preset--color--line);
+	padding-top: var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+.kr-section__body > * {
+	max-width: 38rem;
+}
+
+.kr-section__body > :first-child {
+	margin-block-start: 0;
+}
+
+/*
+ * The one section of a page that stands on the sand background, edge to edge.
+ * The section after it needs air of its own above.
+ */
+.kr-section--surface {
+	padding-block: var(--wp--preset--spacing--60);
+	background-color: var(--wp--preset--color--surface);
+}
+
+.kr-section--surface + .kr-section {
+	padding-block-start: var(--wp--preset--spacing--70);
+}
+
+/* A photo in a section of its own: the wide column, the left one stays empty. */
+.kr-section--photo .wp-block-image {
+	margin: 0;
+}
+
+@media (max-width: 781px) {
+	.kr-section--photo .wp-block-column:empty {
+		display: none;
+	}
+}
+
+/* The list of services: one row per service, a hairline between rows. */
+.kr-rows {
+	list-style: none;
+	padding: 0;
+	max-width: none;
+}
+
+.kr-rows li {
+	border-top: 1px solid var(--wp--preset--color--line);
+	padding-block: var(--wp--preset--spacing--30);
+}
+
+.kr-rows li:last-child {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+/* Numbered steps: one row per step, the number in its own narrow column. */
+.kr-steps {
+	list-style: none;
+	padding: 0;
+	max-width: none;
+	counter-reset: kr-step;
+}
+
+.kr-steps li {
+	position: relative;
+	counter-increment: kr-step;
+	border-top: 1px solid var(--wp--preset--color--line);
+	padding-block: var(--wp--preset--spacing--30);
+	padding-inline-start: 3rem;
+}
+
+.kr-steps li:last-child {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.kr-steps li::before {
+	content: counter(kr-step);
+	position: absolute;
+	inset-inline-start: 0;
+	color: var(--wp--preset--color--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Facts in two columns: the name on the left, the value on the right, one row
+ * per fact (cities and their ZIP codes, the phone number and the email address).
+ * The type is one step larger than the text so a row reads at a glance.
+ */
+.kr-facts {
+	list-style: none;
+	padding: 0;
+	max-width: none;
+}
+
+.kr-facts li {
+	display: grid;
+	grid-template-columns: minmax(8rem, 34%) 1fr;
+	column-gap: var(--wp--preset--spacing--40);
+	align-items: baseline;
+	border-top: 1px solid var(--wp--preset--color--line);
+	padding-block: var(--wp--preset--spacing--30);
+	font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+}
+
+.kr-facts li:last-child {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+@media (max-width: 599px) {
+	.kr-facts li {
+		grid-template-columns: 1fr;
+		row-gap: 0.15em;
+	}
+}
+
+/* The place of the request form: it takes no room until the form is put in. */
+.kr-form-slot:empty {
+	display: none;
+}
+
+@media (max-width: 781px) {
+	.kr-section__body {
+		border-top: 0;
+		padding-top: 0;
+	}
+}
+
+/* Questions and answers: many short sections, so less air between them. */
+.kr-section--qa {
+	padding-block-end: var(--wp--preset--spacing--60);
+}
+
+/*
+ * The section a reader must not miss ("If water is coming in right now"):
+ * heavy rules above and below across the whole grid, the text one step larger.
+ * Typography and lines only.
+ */
+.kr-section--urgent .kr-section__grid {
+	border-block: 4px solid var(--wp--preset--color--contrast);
+	padding-block: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50);
+}
+
+.kr-section--urgent .kr-section__head,
+.kr-section--urgent .kr-section__body {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.kr-section--urgent .kr-section__body {
+	font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+}
+
+.kr-section--urgent .kr-section__body > * {
+	max-width: 44rem;
+}
+
+/* ---------- Footer ---------- */
+
+.kr-footer {
+	padding-block: var(--wp--preset--spacing--60) 0;
+	font-size: 0.9375rem;
+	color: var(--wp--preset--color--base);
+	background-color: var(--wp--preset--color--dark);
+}
+
+.kr-footer__grid {
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+}
+
+/*
+ * From the tablet width up the footer columns sit on the same grid as the page
+ * sections: two by two while the menu has a row of its own, then four in a row.
+ */
+@media (min-width: 782px) {
+	.kr-footer .kr-footer__grid {
+		display: grid;
+		grid-template-columns: calc(34% - 0.34 * var(--wp--preset--spacing--50)) 1fr;
+	}
+}
+
+@media (min-width: 1140px) {
+	.kr-footer .kr-footer__grid {
+		grid-template-columns: calc(34% - 0.34 * var(--wp--preset--spacing--50)) 1.3fr 1fr 1fr;
+	}
+}
+
+.kr-footer__name {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	margin: 0;
+}
+
+.kr-footer p {
+	margin-block: 0 0.35em;
+}
+
+.kr-footer a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.kr-footer a:hover {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.kr-footer a:focus-visible {
+	outline-color: var(--wp--preset--color--base);
+}
+
+.kr-footer__links {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.kr-footer__links li {
+	margin-block: 0 0.35em;
+}
+
+/*
+ * The last line: the year and Privacy at the left edge. The chat button is fixed
+ * over the page, spacing 40 above the bottom of the window. At the end of the page
+ * it stands in this line from the tablet width up, and under the text on a phone,
+ * with the same spacing around it. Its height: text of 0.9375rem at 1.2, padding
+ * of 0.95em above and below, a 1px edge.
+ */
+.kr-footer__bottom {
+	--kr-chat-button: calc(0.9375rem * 3.1 + 2px);
+	margin-block-start: var(--wp--preset--spacing--60);
+	padding-block: var(--wp--preset--spacing--40) calc(2 * var(--wp--preset--spacing--40) + var(--kr-chat-button));
+	border-top: 1px solid var(--wp--preset--color--muted);
+	gap: var(--wp--preset--spacing--40);
+	color: var(--wp--preset--color--line);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+@media (min-width: 782px) {
+	.kr-footer__bottom {
+		box-sizing: content-box;
+		min-height: var(--kr-chat-button);
+		padding-block: var(--wp--preset--spacing--40);
+	}
+}
+
+.kr-footer__bottom p {
+	margin: 0;
+}
+
+/* ---------- 404 ---------- */
+
+.kr-404 {
+	padding-block: var(--wp--preset--spacing--70);
+}

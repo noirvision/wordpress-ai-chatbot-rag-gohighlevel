@@ -1,0 +1,3 @@
+# /etc/cron.d/kestrel-db-backup
+# Nightly database dump, 7 newest files are kept.
+17 3 * * * kestrel /usr/local/sbin/kestrel-db-backup

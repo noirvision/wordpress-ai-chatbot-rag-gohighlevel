@@ -1,0 +1,6 @@
+# /etc/cron.d/kestrel-assistant-queue
+# Sends the requests stored by the site's form to the CRM and to Slack.
+# Once a minute. flock lets one run work at a time: while a run is still busy,
+# the next minute's run does not start (-n: give up at once, exit quietly).
+WP_CLI_CACHE_DIR=/tmp/wp-cli-kestrel
+* * * * * kestrel /usr/bin/flock -n /tmp/kestrel-assistant-queue.lock /usr/local/bin/wp --path=/var/www/kestrel/public kestrel-assistant queue --quiet

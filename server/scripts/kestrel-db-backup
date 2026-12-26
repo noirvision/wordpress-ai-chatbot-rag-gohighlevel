@@ -1,0 +1,19 @@
+#!/bin/bash
+# /usr/local/sbin/kestrel-db-backup
+# Dumps the WordPress database to /var/backups/kestrel and keeps the 7 newest files.
+# Runs as the "kestrel" user from /etc/cron.d/kestrel-db-backup.
+set -euo pipefail
+
+DIR=/var/backups/kestrel
+KEEP=7
+FILE="$DIR/kestrel_wp-$(date +%Y-%m-%d-%H%M%S).sql.gz"
+
+export WP_CLI_CACHE_DIR=/tmp/wp-cli-kestrel
+umask 077
+
+/usr/local/bin/wp --path=/var/www/kestrel/public db export - --quiet | gzip > "$FILE.tmp"
+gunzip -t "$FILE.tmp"
+mv "$FILE.tmp" "$FILE"
+
+# File names carry the timestamp, so sorting by name is sorting by age.
+ls -1 "$DIR"/kestrel_wp-*.sql.gz | sort -r | tail -n +$((KEEP + 1)) | xargs -r rm -f --
