@@ -6,7 +6,7 @@ The company, Kestrel Ridge Roofing (Fort Collins, Colorado), is fictional; this 
 
 Site: https://kestrel.noirvision.com (closed to search engines on purpose)
 
-Screencast: _link will be added here_
+Screencast: [80 seconds, no sound](https://drive.google.com/file/d/1gDTsSbic8hkiA6t0af87guMu1jEdIHP_/view)
 
 ![The chat answers with links to the pages it used, then takes a request](screenshots/01-chat.png)
 
